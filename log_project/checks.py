@@ -11,4 +11,10 @@ def port_is_sensitive(path):
 # print(port_is_sensitive())
 
 
+def bit_filtering():
+    data = load_log_data()
+    return [row[5] for row in data if int(row[5]) > 5000]
+# print(bit_filtering())
+
+
 
