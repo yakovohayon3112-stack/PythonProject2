@@ -25,3 +25,12 @@ def count_ip_occurrences(log_data):
     all_ips = [row[2] for row in log_data]
     return {ip: all_ips.count(ip) for ip in set(all_ips)}
 
+
+
+def map_port_to_protocol(log_data):
+    return {row[5]: row[4] for row in log_data}
+
+
+def activity_night(log_data):
+    return [line[0] for line in log_data if((line[0].split())[1].split(":"))[0] in ("00","01","02","03","04","05")]
+
