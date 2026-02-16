@@ -54,7 +54,15 @@ def analyze_ip_suspicions(log_data):
     }
 
 
+def filter_high_risk_ips(log_data):
+    full_analysis = analyze_ip_suspicions(log_data)
+    return {
+        ip: labels
+        for ip, labels in full_analysis.items()
+        if len(labels) >= 2
+    }
 
 
 
-# ילוץ כל ה-IPs הייחודיים שמופיעים בלוג (עמודה שנייה - אינדקס 1)
+
+
